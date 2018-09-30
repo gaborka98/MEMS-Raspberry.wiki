@@ -1,2 +1,2 @@
 # Weather Station
-## with raspberry pi, Sense HAT
+## with raspberry pi Sense HAT
