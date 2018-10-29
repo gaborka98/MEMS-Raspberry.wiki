@@ -1,2 +1,60 @@
-# Weather Station
-## with raspberry pi Sense HAT
+# Meteorológiai állomás
+## Raspberry pi-vel
+
+# **Jellemzők**
+* Mérési időköz testre szabása
+* Adatok mentése tetszőleges fájlba
+* Adatok feltöltése mysql adatbázisba
+* PHP control weblap
+* Grafikon készítése
+* Twitter postolás 
+* E-mail küldése 
+
+# **Követelmények**
+* python3 telepitve legyen (3.7.1-en tesztelve)
+
+# **Telepítési útmutató**
+1. Tölsd le a repositorit zip-ben, majd csomagold ki egy mappába
+2. Nyiss egy terminált és tallózd meg a mappát ahova kicsomagoltad ('cd /a/mappa/ahova/kicsomagoltad/')
+3. Futtasd a weather.py-t ('python3 weather.py')
+
+# **Beállítások**
+## Paraméterek
+**Mérési időközök beállítása:** paraméterrel ('python3 weather.py -t [idő percben]')
+**Adatok mentése saját fájlba saját helyre ('python3 weather.py -o [/a/mappa/ahova/mented/fájl.kiterjesztés]')
+Alapértelmezetten az elindítástól óránként méri az adatokat és a weather.py mappájában létrehoz egy data mappát és abba egy év-hónap-nap.csv nevű fájlt hoz létre és ebbe menti az adatokat
+-Egyszerre mind kettő paramétert megadhatod pl.: 'python3 weather.py -o /asd/mappa/adat.txt -t 10'
+_természetesen []jelek nélkül csak szimplán a kívánt értéket ird _
+
+## Bizalmas adatok
+A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a mysql szerver adatait értem. A zip-ben van mindegyikre egy példa (twitter_auth.py, email_auth.py, mysql_auth.py) ezek önmagukba nem működőképesek. Ki kell tölteni a saját adataiddal. Persze csak azt amit használni akarsz. Pl.:ha neked csak e-mail küldés kell akkor elég csak a email_auth.py-t kitülteni a kívánt adatokkal.
+
+### Twitter_auth.py konfigurálása
+* Itt mindössze 4 db kulcsra lesz szükséged amit a twittertől tudsz igényelni az alábbi [linken](https://apps.twitter.com). Ehhez szükséged van egy Twitter fiókra. 
+* Az igénylés után értelemszerűen a megfeleő helyre bekell illeszteni a megfelelő kulcsot. 
+* Ezek után a weather.py-ben a "#tw.post(date, temp, hum, pres)" sort módosísd erre: "tw.post(date, temp, hum, pres)" (töröld ki a # jelet).
+* További konfigurációt a twitter_bot.py fájl módosításával tudsz. Pl.: A tweet szövegének módositása
+* **Fontos!!! A twitter lehetőséghez bekell állítani a mysql-t is*** (lásd lentebb)
+
+### Mysql konfigurálása
+* Itt a mysql_auth.py fájlt kell kitölteni helyes adatokkal. Ehhez szükséges egy mysql szervert futtatnod. Erről tutorialt találsz [itt](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-16-04).
+* A beállított konfiguráció alapján kell kitölteni a mysql_auth.py fájl.
+* Ezután márcsak a weather.py fájlban a **"#mc.add_to_database(date, correct, hum, pres)"** sort módosísd erre: **"mc.add_to_database(date, correct, hum, pres)"** (töröld ki a sor elejéről a # jelet)
+
+### Grafikon engedélyezése
+* **Fontos!!! A grafikon engedélyezéséhez is elengedhetetlen a mysql beállítása** (lásd fentebb)
+* A grafikon készítés engedélyezéséhez annyit kell csinálnod, hogy a weather.py-ben a **"#plot.plot_all()"** módosítod erre: **"plot.plot_all()"**
+* További lehetőséget: 
+- Napi maxmimumok kimutatása ("plot.plot_max()")
+- Napi minimumok kimutatása ("plot.plot_min()")
+- Napi átlag hőmérsékletek kimutatása ("plot.plot_avg()")
+* Ezek elmentése külön külö fájlba törtnéik a megfelelő nevű .html fájlba (pl.: max.html, avg.html) melyek tartalmazzás az adott grafikont.
+
+### E-mail konfigurálása
+* Ehhez az email_auth.py fájlt kell kitölteni.
+_Szükséged van egy smtp kiszolgálóra (Gmail: smtp.gmail.com:587)_
+_Természetes szükséged van az adott szerveren egy fiókra (jelen esetben gmail fiókra)_
+* Ezután nincs más dolgod csak a weather.py fájlban átírni a **"#sendemail.send_email(sendemail.set_text(correct,date))"** sort erre: **"sendemail.send_email(sendemail.set_text(correct,date))"** (töröld a sor elejéről a # jelet)
+* További beállításokat a sendemail.py fájl módosításával tudsz elérni:
+- **"def send_email(msg,fromaddres="gaborka98@t-online.hu",toaddres="gaborka812@gmail.com",subject="Weather Station"):"** sorban tudod módosítani a küldő címét - _fromaddres_ (ide a sajátod ird), címzett címe - _toaddres, subject - _tárgy_.
+- Az adott üzenetek szövegét ebben a fájlban fentebb találod. Alapból adott hőmérsékletek közt adott üzenetet küld de szabadon testre szabhatod azt kezdesz a kóddal amit szeretnél.
