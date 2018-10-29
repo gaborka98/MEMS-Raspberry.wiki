@@ -1,0 +1,3 @@
+* Jellemzők
+* Telepítés
+* Autómatizálás
