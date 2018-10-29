@@ -1,4 +1,4 @@
-* Jellemzők
+* [Jellemzők]()
 * Telepítés
 * Beállítás
 * Autómatizálás
