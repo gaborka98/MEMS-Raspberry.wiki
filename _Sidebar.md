@@ -1,3 +1,4 @@
 * Jellemzők
 * Telepítés
+* Beállítás
 * Autómatizálás
