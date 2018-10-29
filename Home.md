@@ -1,5 +1,4 @@
-# Meteorológiai állomás
-## Raspberry pi-vel
+# Meteorológiai állomás - Raspberry pi-vel
 
 # **Jellemzők**
 * Mérési időköz testre szabása
