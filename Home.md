@@ -31,27 +31,27 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
 #### Twitter_auth.py konfigurálása
 * Itt mindössze 4 db kulcsra lesz szükséged amit a twittertől tudsz igényelni az alábbi [linken](https://apps.twitter.com). Ehhez szükséged van egy Twitter fiókra. 
 * Az igénylés után értelemszerűen a megfeleő helyre bekell illeszteni a megfelelő kulcsot. 
-* Ezek után a weather.py-ben a "#tw.post(date, temp, hum, pres)" sort módosísd erre: "tw.post(date, temp, hum, pres)" (töröld ki a # jelet).
+* Ezek után a weather.py-ben a `#tw.post(date, temp, hum, pres)` sort módosísd erre: `tw.post(date, temp, hum, pres)` (töröld ki a # jelet).
 * További konfigurációt a twitter_bot.py fájl módosításával tudsz. Pl.: A tweet szövegének módositása
 * **Fontos!!! A twitter lehetőséghez bekell állítani a mysql-t is*** (lásd lentebb)
 
 #### Mysql konfigurálása
 * Itt a mysql_auth.py fájlt kell kitölteni helyes adatokkal. Ehhez szükséges egy mysql szervert futtatnod. Erről tutorialt találsz [itt](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-16-04).
 * A beállított konfiguráció alapján kell kitölteni a mysql_auth.py fájl.
-* Ezután márcsak a weather.py fájlban a **"#mc.add_to_database(date, correct, hum, pres)"** sort módosísd erre: **"mc.add_to_database(date, correct, hum, pres)"** (töröld ki a sor elejéről a # jelet)
+* Ezután márcsak a weather.py fájlban a **`#mc.add_to_database(date, correct, hum, pres)`** sort módosísd erre: **`mc.add_to_database(date, correct, hum, pres)`** (töröld ki a sor elejéről a # jelet)
 
 #### E-mail konfigurálása
 * Ehhez az email_auth.py fájlt kell kitölteni.
 _Szükséged van egy smtp kiszolgálóra (Gmail: smtp.gmail.com:587)_
 _Természetes szükséged van az adott szerveren egy fiókra (jelen esetben gmail fiókra)_
-* Ezután nincs más dolgod csak a weather.py fájlban átírni a **"#sendemail.send_email(sendemail.set_text(correct,date))"** sort erre: **"sendemail.send_email(sendemail.set_text(correct,date))"** (töröld a sor elejéről a # jelet)
+* Ezután nincs más dolgod csak a weather.py fájlban átírni a **`#sendemail.send_email(sendemail.set_text(correct,date))`** sort erre: **`sendemail.send_email(sendemail.set_text(correct,date))`** (töröld a sor elejéről a # jelet)
 * További beállításokat a sendemail.py fájl módosításával tudsz elérni:
-- **"def send_email(msg,fromaddres="gaborka98@t-online.hu",toaddres="gaborka812@gmail.com",subject="Weather Station"):"** sorban tudod módosítani a küldő címét - _fromaddres_ (ide a sajátod ird), címzett címe - _toaddres, subject - _tárgy_.
+- **`def send_email(msg,fromaddres="gaborka98@t-online.hu",toaddres="gaborka812@gmail.com",subject="Weather Station"):`** sorban tudod módosítani a küldő címét - _fromaddres_ (ide a sajátod ird), címzett címe - _toaddres, subject - _tárgy_.
 - Az adott üzenetek szövegét ebben a fájlban fentebb találod. Alapból adott hőmérsékletek közt adott üzenetet küld de szabadon testre szabhatod azt kezdesz a kóddal amit szeretnél.
 
 ### Grafikon engedélyezése
 * **Fontos!!! A grafikon engedélyezéséhez is elengedhetetlen a mysql beállítása** (lásd fentebb)
-* A grafikon készítés engedélyezéséhez annyit kell csinálnod, hogy a weather.py-ben a **"#plot.plot_all()"** módosítod erre: **"plot.plot_all()"**
+* A grafikon készítés engedélyezéséhez annyit kell csinálnod, hogy a weather.py-ben a **`#plot.plot_all()`** módosítod erre: **`plot.plot_all()`**
 * További lehetőséget: 
 - Napi maxmimumok kimutatása ("plot.plot_max()")
 - Napi minimumok kimutatása ("plot.plot_min()")
