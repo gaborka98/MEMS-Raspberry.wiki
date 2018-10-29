@@ -10,19 +10,20 @@
 * E-mail küldése 
 
 ## **Követelmények**
-* python3 telepitve legyen (3.7.1-en tesztelve)
+* Python3 telepitve legyen (3.7.1-en tesztelve)
+- `sudo apt-get install python3`
 
 ## **Telepítési útmutató**
 1. Tölsd le a repositorit zip-ben, majd csomagold ki egy mappába
-2. Nyiss egy terminált és tallózd meg a mappát ahova kicsomagoltad ('cd /a/mappa/ahova/kicsomagoltad/')
-3. Futtasd a weather.py-t ('python3 weather.py')
+2. Nyiss egy terminált és tallózd meg a mappát ahova kicsomagoltad (`cd /a/mappa/ahova/kicsomagoltad/`)
+3. Futtasd a weather.py-t (`python3 weather.py`)
 
 ## **Beállítások**
 ### Paraméterek
-**Mérési időközök beállítása:** paraméterrel ('python3 weather.py -t [idő percben]')
-**Adatok mentése saját fájlba saját helyre ('python3 weather.py -o [/a/mappa/ahova/mented/fájl.kiterjesztés]')
+**Mérési időközök beállítása:** paraméterrel (`python3 weather.py -t [idő percben]`)
+**Adatok mentése saját fájlba saját helyre (`python3 weather.py -o [/a/mappa/ahova/mented/fájl.kiterjesztés]`)
 Alapértelmezetten az elindítástól óránként méri az adatokat és a weather.py mappájában létrehoz egy data mappát és abba egy év-hónap-nap.csv nevű fájlt hoz létre és ebbe menti az adatokat
--Egyszerre mind kettő paramétert megadhatod pl.: 'python3 weather.py -o /asd/mappa/adat.txt -t 10'
+-Egyszerre mind kettő paramétert megadhatod pl.: `python3 weather.py -o /asd/mappa/adat.txt -t 10`
 _természetesen []jelek nélkül csak szimplán a kívánt értéket ird _
 
 ### Bizalmas adatok
@@ -38,20 +39,20 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
 #### Mysql konfigurálása
 * Itt a mysql_auth.py fájlt kell kitölteni helyes adatokkal. Ehhez szükséges egy mysql szervert futtatnod. Erről tutorialt találsz [itt](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-16-04).
 * A beállított konfiguráció alapján kell kitölteni a mysql_auth.py fájl.
-* Ezután márcsak a weather.py fájlban a **`#mc.add_to_database(date, correct, hum, pres)`** sort módosísd erre: **`mc.add_to_database(date, correct, hum, pres)`** (töröld ki a sor elejéről a # jelet)
+* Ezután márcsak a weather.py fájlban a `#mc.add_to_database(date, correct, hum, pres)` sort módosísd erre: `mc.add_to_database(date, correct, hum, pres)` (töröld ki a sor elejéről a # jelet)
 
 #### E-mail konfigurálása
 * Ehhez az email_auth.py fájlt kell kitölteni.
 _Szükséged van egy smtp kiszolgálóra (Gmail: smtp.gmail.com:587)_
 _Természetes szükséged van az adott szerveren egy fiókra (jelen esetben gmail fiókra)_
-* Ezután nincs más dolgod csak a weather.py fájlban átírni a **`#sendemail.send_email(sendemail.set_text(correct,date))`** sort erre: **`sendemail.send_email(sendemail.set_text(correct,date))`** (töröld a sor elejéről a # jelet)
+* Ezután nincs más dolgod csak a weather.py fájlban átírni a `#sendemail.send_email(sendemail.set_text(correct,date))` sort erre: `sendemail.send_email(sendemail.set_text(correct,date))` (töröld a sor elejéről a # jelet)
 * További beállításokat a sendemail.py fájl módosításával tudsz elérni:
-- **`def send_email(msg,fromaddres="gaborka98@t-online.hu",toaddres="gaborka812@gmail.com",subject="Weather Station"):`** sorban tudod módosítani a küldő címét - _fromaddres_ (ide a sajátod ird), címzett címe - _toaddres, subject - _tárgy_.
+- `def send_email(msg,fromaddres="gaborka98@t-online.hu",toaddres="gaborka812@gmail.com",subject="Weather Station"):` sorban tudod módosítani a küldő címét - _fromaddres_ (ide a sajátod ird), címzett címe - _toaddres, subject - _tárgy_.
 - Az adott üzenetek szövegét ebben a fájlban fentebb találod. Alapból adott hőmérsékletek közt adott üzenetet küld de szabadon testre szabhatod azt kezdesz a kóddal amit szeretnél.
 
 ### Grafikon engedélyezése
 * **Fontos!!! A grafikon engedélyezéséhez is elengedhetetlen a mysql beállítása** (lásd fentebb)
-* A grafikon készítés engedélyezéséhez annyit kell csinálnod, hogy a weather.py-ben a **`#plot.plot_all()`** módosítod erre: **`plot.plot_all()`**
+* A grafikon készítés engedélyezéséhez annyit kell csinálnod, hogy a weather.py-ben a `#plot.plot_all()` módosítod erre: `plot.plot_all()`
 * További lehetőséget: 
 - Napi maxmimumok kimutatása ("plot.plot_max()")
 - Napi minimumok kimutatása ("plot.plot_min()")
