@@ -1,7 +1,7 @@
 * [Funkciók](#Funkciók)
 * [Követelmények](#Követelmények)
 * [Telepítés](#Telepítési-útmutató)
-* [Beállítás](##beáll%C3%ADtások)
+* [Beállítás](#Beállítások)
     * [Paraméterek](#Paraméterek)
     * [Twitter](#Twitter-konfigurálása)
     * [Mysql](#mysql-konfigurálása)
