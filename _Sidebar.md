@@ -1,4 +1,4 @@
-* Funkciók
+* [Funkciók](#Funkciók)
 * Előkövetelmények
 * Telepítés
 * Beállítás
