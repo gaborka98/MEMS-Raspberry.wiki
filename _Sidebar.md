@@ -1,10 +1,10 @@
 * [Funkciók](#Funkciók)
 * [Követelmények](#Követelmények)
-* [Telepítés](#Telepítés)
-* [Beállítás](#Beállítás)
+* [Telepítés](#Telepítési-útmutató)
+* [Beállítás](##beáll%C3%ADtások)
     * [Paraméterek](#Paraméterek)
-    * [Twitter](#Twitter konfigurálása)
-    * [Mysql](#mysql konfigurálása)
-    * [E-mail]
-    * [Grafikon]
+    * [Twitter](#Twitter-konfigurálása)
+    * [Mysql](#mysql-konfigurálása)
+    * [E-mail](#E-mail-konfigurálása)
+    * [Grafikon](#Grafikon-engedélyezése)
 * [Autómatizálás]
