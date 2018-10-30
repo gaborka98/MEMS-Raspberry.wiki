@@ -24,6 +24,7 @@
 * **Mérési időközök beállítása:** paraméterrel `python3 weather.py -t [idő percben]`.
 * **Adatok mentése saját fájlba saját helyre**: 
     * `python3 weather.py -o [/a/mappa/ahova/mented/fájl.kiterjesztés]`.
+
 Alapértelmezetten az elindítástól óránként méri az adatokat és a weather.py mappájában létrehoz egy data mappát és abba egy év-hónap-nap.csv nevű fájlt hoz létre és ebbe menti az adatokat
 -Egyszerre mind kettő paramétert megadhatod pl.: `python3 weather.py -o /asd/mappa/adat.txt -t 10`
 _természetesen [] jelek nélkül csak szimplán a kívánt értéket ird _
@@ -36,7 +37,7 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
 * Az igénylés után értelemszerűen a megfeleő helyre bekell illeszteni a megfelelő kulcsot. 
 * Ezek után a weather.py-ben a `#tw.post(date, temp, hum, pres)` sort módosísd erre: `tw.post(date, temp, hum, pres)` (töröld ki a # jelet).
 * További konfigurációt a twitter_bot.py fájl módosításával tudsz. Pl.: A tweet szövegének módositása
-* **Fontos!!! A twitter lehetőséghez bekell állítani a mysql-t is*** (lásd lentebb)
+* **Fontos!!! A twitter lehetőséghez bekell állítani a mysql-t is** (lásd lentebb)
 
 #### Mysql konfigurálása
 * Itt a mysql_auth.py fájlt kell kitölteni helyes adatokkal. Ehhez szükséges egy mysql szervert futtatnod. Erről tutorialt találsz [itt](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-16-04).
