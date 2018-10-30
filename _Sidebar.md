@@ -2,6 +2,7 @@
 * Előkövetelmények
 * Telepítés
 * Beállítás
+    * Paraméterek
     * Twitter
     * Mysql
     * E-mail
