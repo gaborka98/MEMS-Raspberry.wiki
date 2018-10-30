@@ -10,8 +10,13 @@
 * E-mail küldése 
 
 ## **Követelmények**
-* Python3 telepitve legyen (3.7.1-en tesztelve)
+* Python3 telepitve legyen *(3.7.1-en tesztelve)*
     - `sudo apt-get install python3`
+* Raspberry pi *(Model 3 B+ tesztelve)*
+* Sense HAT
+* Mysql szerver *(Néhány funkció csak ennek segítségével érhető el)*
+* PHP szerver *(A kezelő felület (index.php) csak akkor nyitható meg ha futtatunk egy webservert)*
+* [Tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04)
 
 ## **Telepítési útmutató**
 1. Tölsd le a repositorit zip-ben, majd csomagold ki egy mappába
@@ -25,12 +30,12 @@
 * **Adatok mentése saját fájlba saját helyre**: 
     * `python3 weather.py -o [/a/mappa/ahova/mented/fájl.kiterjesztés]`.
 
-Alapértelmezetten az elindítástól óránként méri az adatokat és a weather.py mappájában létrehoz egy data mappát és abba egy év-hónap-nap.csv nevű fájlt hoz létre és ebbe menti az adatokat
--Egyszerre mind kettő paramétert megadhatod pl.: `python3 weather.py -o /asd/mappa/adat.txt -t 10`
-_természetesen [] jelek nélkül csak szimplán a kívánt értéket ird _
+Alapértelmezetten az elindítástól óránként méri az adatokat és a weather.py mappájában létrehoz egy data mappát és abba egy év-hónap-nap.csv nevű fájlt hoz létre és ebbe menti az adatokat.
+- Egyszerre mind kettő paramétert megadhatod pl.: `python3 weather.py -o /asd/mappa/adat.txt -t 10`
+*természetesen [] jelek nélkül csak szimplán a kívánt értéket ird*
 
 ### Bizalmas adatok
-A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a mysql szerver adatait értem. A zip-ben van mindegyikre egy példa (twitter_auth.py, email_auth.py, mysql_auth.py) ezek önmagukba nem működőképesek. Ki kell tölteni a saját adataiddal. Persze csak azt amit használni akarsz. Pl.:ha neked csak e-mail küldés kell akkor elég csak a email_auth.py-t kitülteni a kívánt adatokkal.
+A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a mysql szerver adatait értem. A zip-ben van mindegyikre egy példa (twitter_auth.py, email_auth.py, mysql_auth.py) ezek önmagukba nem működőképesek. Ki kell tölteni a saját adataiddal. Persze csak azt amit használni akarsz. Pl.: Ha neked csak e-mail küldés kell akkor elég csak a email_auth.py-t kitülteni a kívánt adatokkal.
 
 #### Twitter konfigurálása
 * Itt mindössze 4 db kulcsra lesz szükséged amit a twittertől tudsz igényelni az alábbi [linken](https://apps.twitter.com). Ehhez szükséged van egy Twitter fiókra. 
@@ -46,18 +51,19 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
 
 #### E-mail konfigurálása
 * Ehhez az email_auth.py fájlt kell kitölteni.
-_Szükséged van egy smtp kiszolgálóra (Gmail: smtp.gmail.com:587)_
-_Természetes szükséged van az adott szerveren egy fiókra (jelen esetben gmail fiókra)_
+*Szükséged van egy smtp kiszolgálóra (Gmail: smtp.gmail.com:587)*
+*Természetes szükséged van az adott szerveren egy fiókra (jelen esetben gmail fiókra)*
 * Ezután nincs más dolgod csak a weather.py fájlban átírni a `#sendemail.send_email(sendemail.set_text(correct,date))` sort erre: `sendemail.send_email(sendemail.set_text(correct,date))` (töröld a sor elejéről a # jelet)
 * További beállításokat a sendemail.py fájl módosításával tudsz elérni:
-- `def send_email(msg,fromaddres="gaborka98@t-online.hu",toaddres="gaborka812@gmail.com",subject="Weather Station"):` sorban tudod módosítani a küldő címét - _fromaddres_ (ide a sajátod ird), címzett címe - _toaddres, subject - _tárgy_.
+- `def send_email(msg,fromaddres="gaborka98@t-online.hu",toaddres="gaborka812@gmail.com",subject="Weather Station"):` sorban tudod módosítani a küldő címét - *fromaddres* (ide a sajátod ird), címzett címe - *toaddres*, tárgy - *Subject*.
 - Az adott üzenetek szövegét ebben a fájlban fentebb találod. Alapból adott hőmérsékletek közt adott üzenetet küld de szabadon testre szabhatod azt kezdesz a kóddal amit szeretnél.
 
 ### Grafikon engedélyezése
 * **Fontos!!! A grafikon engedélyezéséhez is elengedhetetlen a mysql beállítása** (lásd fentebb)
 * A grafikon készítés engedélyezéséhez annyit kell csinálnod, hogy a weather.py-ben a `#plot.plot_all()` módosítod erre: `plot.plot_all()`
 * További lehetőséget: 
-- Napi maxmimumok kimutatása ("plot.plot_max()")
-- Napi minimumok kimutatása ("plot.plot_min()")
-- Napi átlag hőmérsékletek kimutatása ("plot.plot_avg()")
-* Ezek elmentése külön külö fájlba törtnéik a megfelelő nevű .html fájlba (pl.: max.html, avg.html) melyek tartalmazzás az adott grafikont.
+    - Napi maxmimumok kimutatása `plot.plot_max()`
+    - Napi minimumok kimutatása `plot.plot_min()`
+    - Napi átlag hőmérsékletek kimutatása `plot.plot_avg()`
+
+Ezek elmentése külön külö fájlba törtnéik a megfelelő nevű .html fájlba (pl.: max.html, avg.html) melyek tartalmazzás az adott grafikont.
