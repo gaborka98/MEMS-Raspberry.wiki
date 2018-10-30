@@ -11,7 +11,7 @@
 
 ## **Követelmények**
 * Python3 telepitve legyen *(3.7.1-en tesztelve)*
-    - `sudo apt-get install python3`
+    - `sudo apt-get install python3.7.1`
 * Raspberry pi *(Model 3 B+ tesztelve)*
 * Sense HAT
 * Mysql szerver *(Néhány funkció csak ennek segítségével érhető el)*
@@ -45,7 +45,7 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
 * **Fontos!!! A twitter lehetőséghez bekell állítani a mysql-t is** (lásd lentebb)
 
 #### Mysql konfigurálása
-* Itt a mysql_auth.py fájlt kell kitölteni helyes adatokkal. Ehhez szükséges egy mysql szervert futtatnod. Erről tutorialt találsz [itt](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-16-04).
+* Itt a mysql_auth.py fájlt kell kitölteni helyes adatokkal. Ehhez szükséges egy mysql szervert futtatnod. Erről tutorialt találsz [itt](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04).
 * A beállított konfiguráció alapján kell kitölteni a mysql_auth.py fájl.
 * Ezután márcsak a weather.py fájlban a `#mc.add_to_database(date, correct, hum, pres)` sort módosísd erre: `mc.add_to_database(date, correct, hum, pres)` (töröld ki a sor elejéről a # jelet)
 
