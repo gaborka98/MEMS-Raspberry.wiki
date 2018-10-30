@@ -15,7 +15,8 @@
 
 ## **Telepítési útmutató**
 1. Tölsd le a repositorit zip-ben, majd csomagold ki egy mappába
-2. Nyiss egy terminált és tallózd meg a mappát ahova kicsomagoltad (`cd /a/mappa/ahova/kicsomagoltad/`)
+2. Nyiss egy terminált és tallózd meg a mappát ahova kicsomagoltad 
+    * (`cd /a/mappa/ahova/kicsomagoltad/`)
 3. Futtasd a weather.py-t (`python3 weather.py`)
 
 ## **Beállítások**
