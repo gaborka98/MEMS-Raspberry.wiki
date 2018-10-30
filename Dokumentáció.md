@@ -1,6 +1,6 @@
 # Meteorológiai állomás - Raspberry pi-vel
 
-## **Jellemzők**
+## **Funkciók**
 * Mérési időköz testre szabása
 * Adatok mentése tetszőleges fájlba
 * Adatok feltöltése mysql adatbázisba
@@ -29,7 +29,7 @@ _természetesen []jelek nélkül csak szimplán a kívánt értéket ird _
 ### Bizalmas adatok
 A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a mysql szerver adatait értem. A zip-ben van mindegyikre egy példa (twitter_auth.py, email_auth.py, mysql_auth.py) ezek önmagukba nem működőképesek. Ki kell tölteni a saját adataiddal. Persze csak azt amit használni akarsz. Pl.:ha neked csak e-mail küldés kell akkor elég csak a email_auth.py-t kitülteni a kívánt adatokkal.
 
-#### Twitter_auth.py konfigurálása
+#### Twitter konfigurálása
 * Itt mindössze 4 db kulcsra lesz szükséged amit a twittertől tudsz igényelni az alábbi [linken](https://apps.twitter.com). Ehhez szükséged van egy Twitter fiókra. 
 * Az igénylés után értelemszerűen a megfeleő helyre bekell illeszteni a megfelelő kulcsot. 
 * Ezek után a weather.py-ben a `#tw.post(date, temp, hum, pres)` sort módosísd erre: `tw.post(date, temp, hum, pres)` (töröld ki a # jelet).
