@@ -84,4 +84,4 @@ Ezek elmentése külön külö fájlba törtnéik a megfelelő nevű .html fájl
 - Írd be `sudo nano ~/.bashrc`
 - A fájl utolsó sora után írd be ezt: `python3 /var/www/html/weather.py`
 - `Ctrl+x` majd `i` majd `Enter`
-Ezzel a rendszer betöltésével egyidejüleg betölti a python scriptet a megadott útvonalon.
+- Ezzel a rendszer betöltésével egyidejüleg betölti a python scriptet a megadott útvonalon.
