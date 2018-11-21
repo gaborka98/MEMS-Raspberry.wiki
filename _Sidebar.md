@@ -7,4 +7,4 @@
     * [Mysql](#mysql-konfigurálása)
     * [E-mail](#E-mail-konfigurálása)
     * [Grafikon](#Grafikon-engedélyezése)
-* [Autómatizálás]
+* [Autómatizálás](#Autómatizálás)
