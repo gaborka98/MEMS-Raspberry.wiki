@@ -79,7 +79,7 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
 
 Ezek elmentése külön külö fájlba törtnéik a megfelelő nevű .html fájlba (pl.: max.html, avg.html) melyek tartalmazzás az adott grafikont.
 
-## Automatizálás
+## Autómatizálás
 - Terminál megnyitása
 - Írd be `sudo nano ~/.bashrc`
 - A fájl utolsó sora után írd be ezt: `python3 /var/www/html/weather.py`
