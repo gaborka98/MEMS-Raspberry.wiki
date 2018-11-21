@@ -72,7 +72,7 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
     - **A dátum megadási formátuma: YYYY-MM-DD HH:mm:ss**
     - **A dátumok közti grafikonhoz ezeket a sorokat kell unkommentelned**:
         - `#if fromdate != None and todate != None:
-            - #plot.plot("custom", fromdate, todate)`
+        - #plot.plot("custom", fromdate, todate)`
 
 
 
