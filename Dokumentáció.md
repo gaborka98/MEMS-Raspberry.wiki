@@ -29,6 +29,9 @@
 * **Mérési időközök beállítása:** paraméterrel `python3 weather.py -t [idő percben]`.
 * **Adatok mentése saját fájlba saját helyre**: 
     * `python3 weather.py -o [/a/mappa/ahova/mented/fájl.kiterjesztés]`.
+* **Tetszőleges dátumok közötti grafikon engedélyezése**:
+    * `python3 weather.py -F "[kezdő dátum]" "[vég dátum]"`
+    * Pl.:`python3 weather.py -F "2018-03-31 23:12:01" "2018-05-11 22:15:41"`
 
 Alapértelmezetten az elindítástól óránként méri az adatokat és a weather.py mappájában létrehoz egy data mappát és abba egy év-hónap-nap.csv nevű fájlt hoz létre és ebbe menti az adatokat.
 - Egyszerre mind kettő paramétert megadhatod pl.: `python3 weather.py -o /asd/mappa/adat.txt -t 10`
@@ -60,10 +63,17 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
 
 ### Grafikon engedélyezése
 * **Fontos!!! A grafikon engedélyezéséhez is elengedhetetlen a mysql beállítása** (lásd fentebb)
-* A grafikon készítés engedélyezéséhez annyit kell csinálnod, hogy a weather.py-ben a `#plot.plot_all()` módosítod erre: `plot.plot_all()`
+* A grafikon készítés engedélyezéséhez annyit kell csinálnod, hogy a weather.py-ben a `#plot.plot("all")` módosítod erre: `plot.plot("all")`
 * További lehetőséget: 
-    - Napi maxmimumok kimutatása `plot.plot_max()`
-    - Napi minimumok kimutatása `plot.plot_min()`
-    - Napi átlag hőmérsékletek kimutatása `plot.plot_avg()`
+    - Napi maxmimumok kimutatása `plot.plot("max")`
+    - Napi minimumok kimutatása `plot.plot("min")`
+    - Napi átlag hőmérsékletek kimutatása `plot.plot("avg")`
+    - Grafikon tetszőleges dátumok közt  `plot.plot("custom","kezdő dátum", "vég dátum")`
+**A dátum megadási formátuma: YYYY-MM-DD HH:mm:ss**
+**A dátumok közti grafikonhoz ezeket a sorokat kell unkommentelned:
+`#if fromdate != None and todate != None:
+        #plot.plot("custom", fromdate, todate)`**
+
+
 
 Ezek elmentése külön külö fájlba törtnéik a megfelelő nevű .html fájlba (pl.: max.html, avg.html) melyek tartalmazzás az adott grafikont.
