@@ -69,10 +69,10 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
     - Napi minimumok kimutatása `plot.plot("min")`
     - Napi átlag hőmérsékletek kimutatása `plot.plot("avg")`
     - Grafikon tetszőleges dátumok közt  `plot.plot("custom","kezdő dátum", "vég dátum")`
-**A dátum megadási formátuma: YYYY-MM-DD HH:mm:ss**
-**A dátumok közti grafikonhoz ezeket a sorokat kell unkommentelned:
-`#if fromdate != None and todate != None:
-        #plot.plot("custom", fromdate, todate)`**
+    - **A dátum megadási formátuma: YYYY-MM-DD HH:mm:ss**
+    - **A dátumok közti grafikonhoz ezeket a sorokat kell unkommentelned**:
+        - `#if fromdate != None and todate != None:
+            - #plot.plot("custom", fromdate, todate)`
 
 
 
