@@ -19,10 +19,11 @@
 * [Tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04)
 
 ## **Telepítési útmutató**
-1. Tölsd le a repositorit zip-ben, majd csomagold ki egy mappába
-2. Nyiss egy terminált és tallózd meg a mappát ahova kicsomagoltad 
-    * (`cd /a/mappa/ahova/kicsomagoltad/`)
+1. Tölsd le a repositorit zip-ben, majd csomagold ki /var/www/html/ mappába
+2. Nyiss egy terminált és tallózd be a mappát ahova kicsomagoltad 
+    * (`cd /var/www/html`)
 3. Futtasd a weather.py-t (`python3 weather.py`)
+**Fontos optimális müködés érdekében abba a mappába csomagold ki ami a leírásban van megadva**
 
 ## **Beállítások**
 ### Paraméterek
@@ -77,3 +78,10 @@ A bizalmas adatok alatt a twitter api key-t, az email szerver beállításait, a
 
 
 Ezek elmentése külön külö fájlba törtnéik a megfelelő nevű .html fájlba (pl.: max.html, avg.html) melyek tartalmazzás az adott grafikont.
+
+## Automatizálás
+- Terminál megnyitása
+- Írd be `sudo nano ~/.bashrc`
+- A fájl utolsó sora után írd be ezt: `python3 /var/www/html/weather.py`
+- `Ctrl+x` majd `i` majd `Enter`
+Ezzel a rendszer betöltésével egyidejüleg betölti a python scriptet a megadott útvonalon.
