@@ -28,10 +28,10 @@
 ### Paraméterek
 * **Mérési időközök beállítása:** paraméterrel `python3 weather.py -t [idő percben]`.
 * **Adatok mentése saját fájlba saját helyre**: 
-    * `python3 weather.py -o [/a/mappa/ahova/mented/fájl.kiterjesztés]`.
+    * `python3 weather.py -o [/a/mappaahova/mented/fájl.kiterjesztés]`.
 * **Tetszőleges dátumok közötti grafikon engedélyezése**:
-    * `python3 weather.py -F "[kezdő dátum]" "[vég dátum]"`
-    * Pl.:`python3 weather.py -F "2018-03-31 23:12:01" "2018-05-11 22:15:41"`
+    * `python3 weather.py -F "[kezdő dátum]" -T "[vég dátum]"`
+    * Pl.:`python3 weather.py -F "2018-03-31 23:12:01" -T "2018-05-11 22:15:41"`
 
 Alapértelmezetten az elindítástól óránként méri az adatokat és a weather.py mappájában létrehoz egy data mappát és abba egy év-hónap-nap.csv nevű fájlt hoz létre és ebbe menti az adatokat.
 - Egyszerre mind kettő paramétert megadhatod pl.: `python3 weather.py -o /asd/mappa/adat.txt -t 10`
